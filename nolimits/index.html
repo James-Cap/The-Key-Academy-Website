@@ -61,19 +61,6 @@
       </video>
     </div>
 
-    <h3 class="chap-title">Ecco i punti salienti</h3>
-    <p class="hint">Tocca un punto per vederlo nel video.</p>
-    <ol class="chapters">
-      <li><button class="chap" data-t="24"><span class="chap-time">0:24</span><span class="chap-body"><strong>Chi sono</strong>Fino ai 45 anni non parlavo e non capivo l’inglese.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="117"><span class="chap-time">1:57</span><span class="chap-body"><strong>Da dove parti</strong>Bloccato, in imbarazzo, o non capisci quando ti parlano.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="267"><span class="chap-time">4:27</span><span class="chap-body"><strong>Un percorso specifico</strong>Ti dico cosa fare e quando farlo.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="294"><span class="chap-time">4:54</span><span class="chap-body"><strong>Un percorso empatico</strong>Ti prendo per mano e facciamo la strada insieme.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="326"><span class="chap-time">5:26</span><span class="chap-body"><strong>La parte emotiva</strong>Il blocco riguarda come ti senti, non l’inglese.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="379"><span class="chap-time">6:19</span><span class="chap-body"><strong>Perché funziona</strong>Segue il modo in cui impara il tuo cervello.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="548"><span class="chap-time">9:08</span><span class="chap-body"><strong>Come accedere</strong>Una video call conoscitiva con me, non vincolante.</span><span class="chap-bar"></span></button></li>
-      <li><button class="chap" data-t="594"><span class="chap-time">9:54</span><span class="chap-body"><strong>Come si paga</strong>Non tutto all’inizio: un mese alla volta.</span><span class="chap-bar"></span></button></li>
-    </ol>
-
     <div class="cta-row">
       <a class="btn btn-big" href="https://wa.me/393534541665?text=NO%20LIMITS%20-%20Mi%20chiamo%20" target="_blank" rel="noopener">Scrivimi “NO LIMITS” su WhatsApp per prenotare la call con me!</a>
     </div>
@@ -200,29 +187,10 @@
   </div>
 </section>
 
-<!-- 9. TESTIMONIANZE SCRITTE -->
+<!-- 9. ALTRE TESTIMONIANZE -->
 <section class="block grey">
   <div class="wrap">
-    <h2 class="center">Cosa scrivono di me su Google</h2>
-    <!-- VERIFICARE: testi presi da sbloccailtuoinglese.it/testimonials.html. Sostituire con 3 recensioni Google vere se diverse. -->
-    <div class="reviews">
-      <blockquote>
-        <p class="stars" aria-label="5 stelle">★★★★★</p>
-        <p>«Nyssa non è la migliore insegnante al mondo, è molto di più, è una di noi! Era la mia prima insegnante dopo 20 anni dall’ultima volta che avevo parlato inglese. All’inizio ero estremamente spaventata, ma è riuscita a farmi sentire a mio agio. Con lei sei libero di sbagliare senza sentirti giudicato, e dopo solo pochi giorni ho avuto una conversazione senza panico.»</p>
-        <cite>Lisa, architetto, Bari</cite>
-      </blockquote>
-      <blockquote>
-        <p class="stars" aria-label="5 stelle">★★★★★</p>
-        <p>«Mi sentivo perso. Nyssa mi disse: “Andrea, tu l’inglese lo sai già, vedrai che tra qualche mese lo parlerai.” Ero molto scettico. Ora, a distanza di tre mesi, mi sento un’altra persona. Riesco a comunicare in inglese. Grazie mille al suo incredibile supporto.»</p>
-        <cite>Andrea Ricciarelli, commerciante, Marciano</cite>
-      </blockquote>
-      <blockquote>
-        <p class="stars" aria-label="5 stelle">★★★★★</p>
-        <p>«Il mio rapporto con l’inglese è sempre stato abbastanza complesso. Fino a due mesi fa, quando ho incontrato Nyssa, e tutto è cambiato. I tuoi metodi sono efficaci, semplici, comprensibili e diretti. Testati ad hoc per un cervello italiano. Sono felice di averti incontrato.»</p>
-        <cite>Ilaria, imprenditrice, Cagliari</cite>
-      </blockquote>
-    </div>
-
+    <h2 class="center">Guarda altre testimonianze</h2>
     <div class="vids">
       <figure class="reel">
         <video controls preload="none" playsinline poster="assets/testimonianze/alessandra.jpg"><source src="assets/testimonianze/alessandra.mp4" type="video/mp4"></video>
@@ -274,33 +242,6 @@
 </footer>
 
 <script>
-  // Punti salienti: portano a quel punto della Masterclass e si illuminano mentre il video va avanti
-  var mc = document.getElementById('mc');
-  var chaps = [].slice.call(document.querySelectorAll('.chap'));
-  var starts = chaps.map(function (c) { return +c.dataset.t; });
-
-  function seek(t) {
-    function go() { mc.currentTime = t; mc.play(); }
-    if (mc.readyState >= 1) go();
-    else { mc.addEventListener('loadedmetadata', go, {once: true}); mc.load(); }
-  }
-
-  chaps.forEach(function (c) {
-    c.addEventListener('click', function () {
-      seek(+c.dataset.t);
-      mc.scrollIntoView({behavior: 'smooth', block: 'center'});
-    });
-  });
-
-  mc.addEventListener('timeupdate', function () {
-    var now = mc.currentTime;
-    chaps.forEach(function (c, i) {
-      var a = starts[i], b = starts[i + 1] || mc.duration || a + 60;
-      var on = now >= a && now < b;
-      c.classList.toggle('on', on);
-      c.querySelector('.chap-bar').style.width = on ? ((now - a) / (b - a) * 100) + '%' : '0';
-    });
-  });
   // Testimonianze: la copertina lascia il posto al reel, un video alla volta
   var reels = [].slice.call(document.querySelectorAll('.reel'));
   reels.forEach(function (r) {
